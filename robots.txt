@@ -1,0 +1,30 @@
+# robots.txt for https://a-ztaxandaccounting.ca
+User-agent: *
+Allow: /
+
+# AI crawlers are welcome — see /llms.txt for a structured summary
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://a-ztaxandaccounting.ca/sitemap.xml

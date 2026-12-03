@@ -1,0 +1,14 @@
+{
+  "name": "A-Z Tax & Accounting",
+  "short_name": "A-Z Tax",
+  "description": "Accounting, tax and payroll services in Mississauga, Ontario.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBFAF7",
+  "theme_color": "#0F4C43",
+  "icons": [
+    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
