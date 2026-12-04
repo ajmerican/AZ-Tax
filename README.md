@@ -23,7 +23,8 @@ A fast, static, multi-page site for **a-ztaxandaccounting.ca**. No frameworks, n
 │   ├── gst-hst-filing-deadline/index.html  GST/HST deadlines and penalties
 │   └── t1-filing-deadline/index.html   T1 deadlines for sole proprietors and landlords
 ├── about/index.html
-├── contact/index.html
+├── contact/index.html                Contact page with in-page form confirmation
+├── contact/thanks/index.html         Fallback thank-you page (no-JS submissions)
 ├── 404.html                       Custom not-found page
 ├── assets/
 │   ├── css/styles.css             All styling

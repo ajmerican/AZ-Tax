@@ -272,11 +272,12 @@
     <div>
       <h2 style="font-size:1.6rem">Send a message</h2>
       <p style="font-size:.94rem">Fields marked with an asterisk are required. Please do not include Social Insurance Numbers or full bank details in this form.</p>
-      <form action="https://formsubmit.co/imran@a-ztaxandaccounting.ca" method="POST">
+      <form id="contact-form" action="https://formsubmit.co/imran@a-ztaxandaccounting.ca" method="POST">
         <input type="hidden" name="_subject" value="Website enquiry — A-Z Tax & Accounting">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="_next" value="https://a-ztaxandaccounting.ca/contact/thanks/">
+        <input type="text" name="_honey" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-row">
           <div class="field">
             <label for="name">Name *</label>
@@ -321,6 +322,16 @@
         <button class="btn btn--primary" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
         <p class="form-note">By sending this message you agree to be contacted about your enquiry. We do not share your information. Prefer email? Write to <a href="mailto:imran@a-ztaxandaccounting.ca">imran@a-ztaxandaccounting.ca</a>.</p>
       </form>
+
+      <div class="form-success" id="contact-success" tabindex="-1" role="status" aria-live="polite" hidden>
+        <span class="form-success__mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+        <h3>Thank you — your message is with us</h3>
+        <p>We reply to every enquiry within one business day, and within two during tax season. If your matter has a filing deadline, call <a href="tel:+1-289-652-5309">289-652-5309</a> and mention the date.</p>
+        <p class="form-success__meta">Nothing further is needed from you. What you sent is now in our office inbox.</p>
+        <a class="btn btn--ghost" href="../resources/">Read our filing deadline guides</a>
+      </div>
+
+      <p class="form-error" id="contact-error" role="alert" hidden></p>
     </div>
 
     <div>
