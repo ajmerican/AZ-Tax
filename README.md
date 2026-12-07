@@ -23,8 +23,8 @@ A fast, static, multi-page site for **a-ztaxandaccounting.ca**. No frameworks, n
 │   ├── gst-hst-filing-deadline/index.html  GST/HST deadlines and penalties
 │   └── t1-filing-deadline/index.html   T1 deadlines for sole proprietors and landlords
 ├── about/index.html
-├── contact/index.html                Contact page with in-page form confirmation
-├── contact/thanks/index.html         Fallback thank-you page (no-JS submissions)
+├── contact/index.html                Contact page, posts to Formspree, confirms in place
+├── contact/thanks/index.html         Standalone thank-you page, kept as a fallback
 ├── 404.html                       Custom not-found page
 ├── assets/
 │   ├── css/styles.css             All styling
@@ -99,7 +99,7 @@ These are real business facts, so please check them rather than assume:
 2. **Hours.** Currently Mon–Fri 9:00–18:00 and Sat 9:00–13:00, from a public directory listing. Adjust in `index.html`, `contact/index.html`, the footer of every page, and in the structured data at the top of each page (`"opens"` / `"closes"`).
 3. **Postal code.** The site uses **L5V 2J3** (as on your current site). OpenStreetMap returns **L5V 2Y6** for 892 Blyleven Blvd — confirm which is correct.
 4. **Reviews.** The site states **4.7 from 91 reviews**, which reflects public listings at the time of writing. If the count changes materially, update the text and the `aggregateRating` block.
-5. **Contact form activation.** The form posts to [FormSubmit](https://formsubmit.co), a free service that forwards submissions to your email. The first submission triggers a confirmation email to `imran@a-ztaxandaccounting.ca` — click the link in it once, and the form will work from then on. (If you would rather not use it, delete the `<form>` and keep the phone and email links.)
+5. **Contact form.** The form posts by JavaScript to [Formspree](https://formspree.io/f/mgayvvbo) and shows a confirmation panel without leaving the page. Turn on the domain restriction in the Formspree dashboard so only a-ztaxandaccounting.ca can submit. Without JavaScript, the browser posts natively and Formspree shows its own confirmation page.
 
 ---
 

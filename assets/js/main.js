@@ -52,62 +52,60 @@
     items.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  // Contact form: submit in place, never leave the page
+  // Contact form: Formspree AJAX submission with in-page confirmation.
+  // Formspree answers with CORS headers and JSON when the request carries
+  // Accept: application/json, so the visitor never leaves the page.
   var form = document.getElementById("contact-form");
   if (form && window.fetch && window.FormData) {
     var submitBtn = form.querySelector('button[type="submit"]');
-    var btnLabel = submitBtn ? submitBtn.innerHTML : "";
-    var successPanel = document.getElementById("contact-success");
-    var errorPanel = document.getElementById("contact-error");
-    var action = form.getAttribute("action") || "";
-    var endpoint = action.replace("formsubmit.co/", "formsubmit.co/ajax/");
-    var nameField = form.querySelector('[name="name"]');
-    var email = "imran@a-ztaxandaccounting.ca";
+    var btnHtml = submitBtn ? submitBtn.innerHTML : "";
+    var successPanel = document.getElementById("form-success");
+    var errorPanel = document.getElementById("form-error");
+    var formNote = document.getElementById("form-note");
+    var loadedAt = Date.now();
+    var sending = false;
 
-    var showError = function () {
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = btnLabel; }
-      if (errorPanel) {
-        errorPanel.innerHTML = "That did not send. Please email <a href=\"mailto:" + email +
-          "\">" + email + "</a> or call <a href=\"tel:+12896525309\">289-652-5309</a> and we will pick it up from there.";
-        errorPanel.hidden = false;
-        errorPanel.focus();
+    var resetButton = function () {
+      sending = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = btnHtml;
       }
     };
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (errorPanel) { errorPanel.hidden = true; errorPanel.textContent = ""; }
-      if (form.querySelector('[name="_honey"]') && form.querySelector('[name="_honey"]').value) return;
+      if (sending) return;
+      var honey = form.querySelector('[name="_gotcha"]');
+      if (honey && honey.value) return;
+      if (Date.now() - loadedAt < 3000) return;
+      sending = true;
+      if (errorPanel) errorPanel.hidden = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
 
-      var payload = {};
-      new FormData(form).forEach(function (value, key) {
-        if (key.charAt(0) !== "_") payload[key] = value;
-      });
-      payload._subject = "Website enquiry — A-Z Tax & Accounting";
-      payload._template = "table";
-
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending…"; }
-
-      fetch(endpoint, {
+      fetch(form.action, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      }).then(function (response) {
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        return response.json().catch(function () { return {}; });
-      }).then(function (result) {
-        if (result && String(result.success) === "false") throw new Error("rejected");
-        var firstName = nameField && nameField.value ? nameField.value.trim().split(/\s+/)[0] : "";
-        form.hidden = true;
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
         if (successPanel) {
-          var heading = successPanel.querySelector("h3");
-          if (heading && firstName && firstName.length < 40) {
-            heading.textContent = "Thank you, " + firstName + " — your message is with us";
-          }
+          form.hidden = true;
+          if (formNote) formNote.hidden = true;
           successPanel.hidden = false;
           successPanel.focus();
+          successPanel.scrollIntoView({ block: "center", behavior: "smooth" });
         }
-      }).catch(showError);
+      }).catch(function () {
+        resetButton();
+        if (errorPanel) {
+          errorPanel.hidden = false;
+          errorPanel.focus();
+        }
+      });
     });
   }
 
